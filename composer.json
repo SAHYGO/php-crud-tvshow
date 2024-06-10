@@ -5,7 +5,7 @@
     "license": "Copyleft",
     "autoload": {
         "psr-4": {
-            "Segh0010\\PhpCrudTvshow\\": "src/"
+            "": "src/"
         }
     },
     "authors": [

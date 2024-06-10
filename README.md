@@ -1,4 +1,5 @@
-## Noms, Prénoms, Login des membres
+# Projet SAÉ 2.01 - Développement d'une application Web / php-crud-tvshow
 
-### -Ayoub SEGHIR segh0010 (ou segh00101)
-### -Theotime BLESCHET  bles0003
+## AUTEURS : 
+- SEGHIR Ayoub (identifiant : segh0010 ou segh00101)
+- BLESCHET Theotime (identifiant : bles0003)
