@@ -14,7 +14,9 @@
             "email": "theotime.bleschet@etudiant.univ-reims.fr"
         }
     ],
-    "require": {},
+    "require": {
+        "ext-pdo": "*"
+    },
     "scripts": {
         "start:linux": "bin/run-server.sh",
         "start:u": "bin/run-server.sh",

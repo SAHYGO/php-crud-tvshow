@@ -7,7 +7,7 @@ use Database\MyPdo;
 use PDO;
 class tvShowCollection
 {
-    public function findAll():tvShow
+    public function findAll():array
     {
         MyPDO::setConfiguration('mysql:host=mysql;dbname=bles0003_show;charset=utf8', 'bles0003', 'bles0003');
         $requete = MyPDO::getInstance()->prepare(
@@ -16,6 +16,6 @@ class tvShowCollection
             SQL
         );
         $requete->execute();
-        return $requete->fetchAll(PDO::FETCH_PROPS_LATE);
+        return $requete->fetchAll(PDO::FETCH_CLASS, tvShow::class);
     }
 }
