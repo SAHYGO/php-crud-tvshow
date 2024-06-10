@@ -1,17 +1,17 @@
 {
-    "name": "segh0010/php-crud-tvshow",
-    "description": "Développement d'une application Web de consultation et modification de séries télé",
+    "name": "bles0003/php-crud-tvshow",
+    "description": "SAE Développement d'une application",
     "type": "project",
     "license": "Copyleft",
     "autoload": {
         "psr-4": {
-            "Segh0010\\PhpCrudTvshow\\": "src/"
+            "": "src/"
         }
     },
     "authors": [
         {
-            "name": "Ayoub SEGHIR",
-            "email": "ayoub.seghir@etudiant.univ-reims.fr"
+            "name": "bles0003",
+            "email": "theotime.bleschet@etudiant.univ-reims.fr"
         }
     ],
     "require": {}
