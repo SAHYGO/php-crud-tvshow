@@ -7,9 +7,9 @@ use Database\MyPdo;
 use PDO;
 class tvShowCollection
 {
-    public function findAll():array
+    public static function findAll():array
     {
-        MyPDO::setConfiguration('mysql:host=mysql;dbname=bles0003_show;charset=utf8', 'bles0003', 'bles0003');
+        MyPdo::setConfiguration('mysql:host=mysql;dbname=segh0010_tvshow;charset=utf8', 'segh0010', 'segh0010');
         $requete = MyPDO::getInstance()->prepare(
             <<<'SQL'
             SELECT * FROM tvshow ORDER BY name 

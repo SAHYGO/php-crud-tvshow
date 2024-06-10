@@ -9,7 +9,7 @@ class tvShow
     public string $name;
     public string $originalName;
     public string $homepage;
-    public string $text;
+    public string $overview;
     protected int $posterId;
 
     /**
@@ -50,5 +50,13 @@ class tvShow
     public function getPosterId(): int
     {
         return $this->posterId;
+    }
+
+    /**
+     * @return string
+     */
+    public function getOverview(): string
+    {
+        return $this->overview;
     }
 }
