@@ -20,6 +20,14 @@ class poster
     }
 
     /**
+     * @param int $id
+     */
+    public function setId(int $id): void
+    {
+        $this->id = $id;
+    }
+
+    /**
      * @return string
      */
     public function getJpeg(): string
@@ -27,12 +35,11 @@ class poster
         return $this->jpeg;
     }
 
-    public function findById(int $id): Poster
+    /**
+     * @param string $jpeg
+     */
+    public function setJpeg(string $jpeg): void
     {
-        MyPDO::setConfiguration('mysql:host=mysql;dbname=bles0003_music;charset=utf8', 'bles0003', 'bles0003');
-        $requete = MyPDO::getInstance()->prepare("SELECT * FROM poster WHERE id = {$id}");
-        $requete->execute();
-        $poster = $requete->fetchObject('Entity\Cover');
-        return $poster;
+        $this->jpeg = $jpeg;
     }
 }
