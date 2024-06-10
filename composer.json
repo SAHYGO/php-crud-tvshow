@@ -14,5 +14,19 @@
             "email": "theotime.bleschet@etudiant.univ-reims.fr"
         }
     ],
-    "require": {}
+    "require": {},
+    "scripts": {
+        "start:linux": "bin/run-server.sh",
+        "start:u": "bin/run-server.sh",
+        "start": "@start:u",
+        "start:windows": "bin/run-server.bat",
+        "test:cs": "php vendor/bin/php-cs-fixer fix --dry-run",
+        "fix:cs": "php vendor/bin/php-cs-fixer fix",
+        "test:crud": "php vendor/bin/codecept run Crud",
+        "test:codecept": "php vendor/bin/codecept clean; php vendor/bin/codecept run",
+        "test": "@test:codecept",
+        "test:browse": "php vendor/bin/codecept clean; php vendor/bin/codecept run Browse",
+        "test:form": "php vendor/bin/codecept clean; php vendor/bin/codecept run Form"
+    }
 }
+
