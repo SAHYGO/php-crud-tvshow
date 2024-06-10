@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 namespace Html;
-use Html\StringEscaper;
 
 class WebPage
 {
