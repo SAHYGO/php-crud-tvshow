@@ -30,7 +30,7 @@ foreach ($tvShows as $tvShow) {
     $posterUrl = $posterData ? "data:image/jpeg;base64,{$posterData}" : 'default_poster.png';
 
 
-    $page->appendContent("<a href='saisonEpisode.php?saison={$tvShow->getId()}'>");
+    $page->appendContent("<a href='episodeSerie.php?Serie={$tvShow->getId()}'>");
     $page->appendContent("<div class='series-item'>");
     $page->appendContent("<img src='{$posterUrl}' alt='Affiche' class='series-poster'>");
     $page->appendContent("<div class='series-info'>");
