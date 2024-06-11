@@ -27,11 +27,8 @@ if ($action === 'create') {
         ->addSubmit('Créer');
     $page->appendContent($form->toHTML());
 } elseif ($action === 'edit') {
-    // Logique pour l'édition d'une série
-    // ...
 } elseif ($action === 'delete') {
-    // Logique pour la suppression d'une série
-    // ...
+
 }
 
 $page->appendContent('</div>');
