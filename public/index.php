@@ -14,7 +14,7 @@ $tvShowCollection = new tvShowCollection();
 $tvShows = $tvShowCollection->findAll();
 
 $page = new WebPage();
-$page->appendToHead('<link rel="stylesheet" type="text/css" href="css/css.css">'); // Inclure le CSS
+$page->appendToHead('<link rel="stylesheet" type="text/css" href="css/index.css">'); // Inclure le CSS
 $page->setTitle('Séries TV');
 
 // Ajouter un titre en haut de la page
@@ -29,15 +29,17 @@ foreach ($tvShows as $tvShow) {
     $posterData = base64_encode($poster->getJpeg());
     $posterUrl = $posterData ? "data:image/jpeg;base64,{$posterData}" : 'default_poster.png';
 
-    $page->appendContent("<div class='series-item'>");
+
     $page->appendContent("<a href='saisonEpisode.php?saison={$tvShow->getId()}'>");
+    $page->appendContent("<div class='series-item'>");
     $page->appendContent("<img src='{$posterUrl}' alt='Affiche' class='series-poster'>");
     $page->appendContent("<div class='series-info'>");
     $page->appendContent("<h2>{$tvShow->getName()}</h2>");
     $page->appendContent("<p>{$tvShow->getOverview()}</p>");
     $page->appendContent("</div>");
-    $page->appendContent("</a>");
     $page->appendContent("</div>");
+    $page->appendContent("</a>");
+
 }
 
 $page->appendContent("</div>");

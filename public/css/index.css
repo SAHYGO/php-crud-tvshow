@@ -6,7 +6,7 @@ body {
 }
 
 header {
-    background-color: #333;
+    background-color: #5c5757;
     color: white;
     padding: 20px 0;
     text-align: center;
@@ -19,12 +19,12 @@ header {
 .series-item {
     display: flex;
     align-items: center;
-    border: 1px solid #ccc;
+    border: 1px solid #000000;
     margin-bottom: 10px;
     padding: 10px;
-    background-color: white;
+    background-color: ghostwhite;
     border-radius: 5px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 4px rgb(255, 196, 0);
 }
 
 .series-item a {
@@ -58,11 +58,15 @@ header {
 }
 
 footer {
-    background-color: #333;
+    background-color: #565353;
     color: white;
     text-align: center;
     padding: 10px 0;
     position: fixed;
     width: 100%;
     bottom: 0;
+}
+
+a:nth-child(2n) .series-item {
+    flex-direction: row-reverse;
 }
