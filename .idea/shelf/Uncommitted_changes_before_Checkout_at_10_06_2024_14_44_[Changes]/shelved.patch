@@ -1,0 +1,204 @@
+Index: src/Entity/Collection/tvShowCollection.php
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?php\ndeclare(strict_types=1);\n\nnamespace Entity\\Collection;\nuse Entity\\tvShow;\nuse Database\\MyPdo;\nuse PDO;\nclass tvShowCollection\n{\n    public function findAll():tvShow\n    {\n        MyPDO::setConfiguration('mysql:host=mysql;dbname=bles0003_show;charset=utf8', 'bles0003', 'bles0003');\n        $requete = MyPDO::getInstance()->prepare(\n            <<<'SQL'\n            SELECT * FROM tvshow ORDER BY name \n            SQL\n        );\n        $requete->execute();\n        return $requete->fetchAll(PDO::FETCH_PROPS_LATE);\n    }\n}
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/src/Entity/Collection/tvShowCollection.php b/src/Entity/Collection/tvShowCollection.php
+--- a/src/Entity/Collection/tvShowCollection.php	(revision ac1ee4fac4695854987c557005f5217cc21e0d8c)
++++ b/src/Entity/Collection/tvShowCollection.php	(date 1718022635498)
+@@ -1,21 +1,31 @@
+ <?php
+-declare(strict_types=1);
+ 
+ namespace Entity\Collection;
+-use Entity\tvShow;
+-use Database\MyPdo;
++
++use Database\MyPDO;
++use Entity\TvShow;
+ use PDO;
+-class tvShowCollection
+-{
+-    public function findAll():tvShow
+-    {
+-        MyPDO::setConfiguration('mysql:host=mysql;dbname=bles0003_show;charset=utf8', 'bles0003', 'bles0003');
+-        $requete = MyPDO::getInstance()->prepare(
+-            <<<'SQL'
+-            SELECT * FROM tvshow ORDER BY name 
+-            SQL
+-        );
+-        $requete->execute();
+-        return $requete->fetchAll(PDO::FETCH_PROPS_LATE);
++
++class tvShowCollection {
++    private MyPDO $pdo;
++
++    public function __construct(MyPDO $pdo) {
++        $this->pdo = $pdo;
+     }
+-}
+\ No newline at end of file
++
++    public function getAllTvShows(): array {
++        $stmt = $this->pdo->query('SELECT * FROM series');
++        $tvShows = [];
++
++        while ($row = $stmt->fetch()) {
++            $tvShow = new TvShow();
++            $tvShow->setId($row['id']);
++            $tvShow->setTitle($row['title']);
++            $tvShow->setDescription($row['description']);
++            $tvShow->setPosterUrl($row['poster_url']);
++            $tvShows[] = $tvShow;
++        }
++
++        return $tvShows;
++    }
++}
+Index: public/css/css.css
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/public/css/css.css b/public/css/css.css
+new file mode 100644
+--- /dev/null	(date 1718020268662)
++++ b/public/css/css.css	(date 1718020268662)
+@@ -0,0 +1,93 @@
++@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap');
++
++html, body {
++    display: flex;
++    margin: auto;
++    flex-flow: column;
++    width: 80%;
++    font-family: "Josefin Sans", sans-serif;
++    font-weight: 400;
++}
++
++header {
++    text-align: center;
++    position: fixed;
++    top: 0;
++    left: 50%;
++    transform: translate(-50%);
++    background-color: white;
++    width: 100%;
++}
++
++footer {
++    position: fixed;
++    left: 0;
++    bottom: 0;
++    width: 100%;
++    background-color: white;
++    text-align: center;
++}
++
++p {
++    font-size: 14pt;
++}
++
++.list {
++    list-style-type: none;
++}
++
++li {
++    padding: 5px;
++}
++
++.list > li > a {
++    color: blue;
++    text-decoration: none;
++    font-size: 14pt;
++}
++
++.list > li > a:visited {
++    color: blueviolet;
++}
++.list > li > a:active {
++    color: violet;
++}
++
++.list > li > a:hover {
++    color: cornflowerblue;
++}
++
++.content {
++    margin-top: 100px;
++}
++
++.album {
++    display: flex;
++    flex-flow: row;
++    padding: 10px;
++}
++
++.album__cover {
++    border-radius: 20px;
++    margin-right: 30px;
++    margin-bottom: 10px;
++}
++
++.album__cover:hover {
++    transform: scale(1.14);
++}
++
++.album__info {
++    display: flex;
++    flex-flow: column;
++    justify-content: space-around;
++    font-size: 14pt;
++}
++
++.album__year, .album__name {
++    display: block;
++}
++
++.album__name {
++    font-size: 20pt;
++}
+\ No newline at end of file
+Index: public/index.php
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/public/index.php b/public/index.php
+new file mode 100644
+--- /dev/null	(date 1718022494581)
++++ b/public/index.php	(date 1718022494581)
+@@ -0,0 +1,31 @@
++<?php
++require '../vendor/autoload.php';
++
++
++use Entity\Collection\tvShowCollection;
++use \Database\MyPdo;
++use Html\WebPage;
++
++// Configuration de la connexion à la base de données avec MyPDO
++MyPDO::setConfiguration('mysql:host=mysql;dbname=bles0003_show;charset=utf8', 'segh0010', 'segh0010');
++
++// Récupération de la liste des séries TV
++$tvShowCollection = new tvShowCollection();
++$tvShows = $tvShowCollection->findAll();
++
++$page = new WebPage();
++$page->setTitle('Séries TV');
++
++// Affichage des détails de chaque série TV
++foreach ($tvShows as $tvShow) {
++    $posterUrl = $tvShow->getPosterUrl() ?: 'default_poster.png';
++    $page->appendContent("<div class='series-item'>");
++    $page->appendContent("<img src='{$posterUrl}' alt='Affiche'>");
++    $page->appendContent("<h2>{$tvShow->getTitle()}</h2>");
++    $page->appendContent("<p>{$tvShow->getDescription()}</p>");
++    $page->appendContent("</div>");
++}
++
++$page->appendContent("<footer>Dernière modification : " . date('d/m/Y-H:i:s') . "</footer>");
++echo $page->toHTML();
++?>
