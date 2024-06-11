@@ -12,6 +12,9 @@ $id = htmlspecialchars($_GET['saison']);
 $id = intval($id);
 #$id =2;
 
+$page->appendContent(' <div class="topnav"> <a class="active" href="index.php">Menu</a> </div> ');
+
+
 MyPDO::setConfiguration('mysql:host=mysql;dbname=bles0003_tvshow;charset=utf8', 'bles0003', 'bles0003');
 $season = MyPDO::getInstance()->prepare("SELECT * FROM season WHERE id = {$id}");
 $season->execute();
@@ -63,6 +66,6 @@ while (($ligne3 = $episode->fetch()) !== false) {
 
 
 $page->appendContent("</div>");
-$page->appendContent("<footer>Dernière modification : <span id='date'></span></footer>");
+$page->appendContent("<div><footer>Dernière modification : <span id='date'></span></footer></div>");
 $page->appendContent("<script>document.getElementById('date').innerText = new Date(document.lastModified).toLocaleString('fr-FR');</script>");
 echo $page->toHTML();
