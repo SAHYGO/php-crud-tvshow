@@ -2,8 +2,10 @@
 declare(strict_types=1);
 
 require_once '../vendor/autoload.php';
-require_once 'WebPage.php';
+
 use Database\MyPdo;
+use Html\WebPage;
+
 $page = New WebPage();
 
 $id = htmlspecialchars($_GET['Serie']);
