@@ -29,15 +29,17 @@ foreach ($tvShows as $tvShow) {
     $posterData = base64_encode($poster->getJpeg());
     $posterUrl = $posterData ? "data:image/jpeg;base64,{$posterData}" : 'default_poster.png';
 
-    $page->appendContent("<div class='series-item'>");
+
     $page->appendContent("<a href='saisonEpisode.php?saison={$tvShow->getId()}'>");
+    $page->appendContent("<div class='series-item'>");
     $page->appendContent("<img src='{$posterUrl}' alt='Affiche' class='series-poster'>");
     $page->appendContent("<div class='series-info'>");
     $page->appendContent("<h2>{$tvShow->getName()}</h2>");
     $page->appendContent("<p>{$tvShow->getOverview()}</p>");
     $page->appendContent("</div>");
-    $page->appendContent("</a>");
     $page->appendContent("</div>");
+    $page->appendContent("</a>");
+
 }
 
 $page->appendContent("</div>");
