@@ -39,7 +39,6 @@ foreach ($tvShows as $tvShow) {
     $page->appendContent("</div>");
     $page->appendContent("</div>");
     $page->appendContent("</a>");
-
 }
 
 $page->appendContent("</div>");
