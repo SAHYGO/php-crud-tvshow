@@ -21,6 +21,8 @@ $page->setTitle('Séries TV');
 $page->appendContent("<header><h1>Séries TV</h1></header>");
 
 // Affichage des détails de chaque série TV
+$page->appendContent("<div class='series-list'>");
+
 foreach ($tvShows as $tvShow) {
     $posterId = $tvShow->getPosterId();
     $poster = (new poster())->findById($posterId);
@@ -28,12 +30,19 @@ foreach ($tvShows as $tvShow) {
     $posterUrl = $posterData ? "data:image/jpeg;base64,{$posterData}" : 'default_poster.png';
 
     $page->appendContent("<div class='series-item'>");
-    $page->appendContent("<img src='{$posterUrl}' alt='Affiche'>");
+    $page->appendContent("<a href='saisonEpisode.php?saison={$tvShow->getId()}'>");
+    $page->appendContent("<img src='{$posterUrl}' alt='Affiche' class='series-poster'>");
+    $page->appendContent("<div class='series-info'>");
     $page->appendContent("<h2>{$tvShow->getName()}</h2>");
     $page->appendContent("<p>{$tvShow->getOverview()}</p>");
     $page->appendContent("</div>");
+    $page->appendContent("</a>");
+    $page->appendContent("</div>");
 }
 
-$page->appendContent("<footer>Dernière modification : " . date('d/m/Y-H:i:s') . "</footer>");
+$page->appendContent("</div>");
+$page->appendContent("<footer>Dernière modification : <span id='date'></span></footer>");
+$page->appendContent("<script>document.getElementById('date').innerText = new Date(document.lastModified).toLocaleString('fr-FR');</script>");
 echo $page->toHTML();
 ?>
+

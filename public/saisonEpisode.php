@@ -2,8 +2,9 @@
 declare(strict_types=1);
 
 require_once '../vendor/autoload.php';
-require_once 'WebPage.php';
 use Database\MyPdo;
+use Html\WebPage;
+
 $page = New WebPage();
 $page->appendCssUrl('css/saisonEpisode.css');
 
@@ -61,8 +62,7 @@ while (($ligne3 = $episode->fetch()) !== false) {
 
 
 
-$page->appendContent('</div>');
-$page->appendContent('<div>document.getElementById("date").innerHTML = document.lastModified;</div>');
-
-
+$page->appendContent("</div>");
+$page->appendContent("<footer>Dernière modification : <span id='date'></span></footer>");
+$page->appendContent("<script>document.getElementById('date').innerText = new Date(document.lastModified).toLocaleString('fr-FR');</script>");
 echo $page->toHTML();
