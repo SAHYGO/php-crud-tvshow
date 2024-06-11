@@ -1,0 +1,68 @@
+<?php
+declare(strict_types=1);
+
+require_once '../vendor/autoload.php';
+require_once 'WebPage.php';
+use Database\MyPdo;
+$page = New WebPage();
+$page->appendCssUrl('css/saisonEpisode.css');
+
+$id = htmlspecialchars($_GET['saison']);
+$id = intval($id);
+#$id =2;
+
+MyPDO::setConfiguration('mysql:host=mysql;dbname=bles0003_tvshow;charset=utf8', 'bles0003', 'bles0003');
+$season = MyPDO::getInstance()->prepare("SELECT * FROM season WHERE id = {$id}");
+$season->execute();
+$ligne = $season->fetch();
+$idSerie = $ligne['tvShowId'];
+$titreSaison = $ligne['name'];
+
+$requete = MyPDO::getInstance()->prepare("SELECT name FROM tvshow WHERE id = {$idSerie}");
+$requete->execute();
+$ligne2 = $requete->fetch();
+$titreSerie = $ligne2['name'];
+
+
+$header = <<< HTML
+<header><h1> Séries TV : {$titreSerie}</h1> <h1>{$titreSaison}</h1></header>
+HTML;
+$page->appendContent($header);
+
+$posterId = $ligne['posterId'];
+$png = new \Entity\poster();
+$png = $png->findById($ligne['posterId']);
+$png = base64_encode($png->jpeg);
+$content = <<< HTML
+    <div class="content"> <div><p><img src="data:image/png;base64,{$png}"/> <span class="titreSerie"><a href="/episodeSerie.php?Serie={$idSerie}">{$titreSerie}</a></span> <span class="titreSaison">{$titreSaison}</span></div>
+    HTML;
+$page->appendContent($content);
+
+
+MyPDO::setConfiguration('mysql:host=mysql;dbname=bles0003_tvshow;charset=utf8', 'bles0003', 'bles0003');
+$episode = MyPDO::getInstance()->prepare("SELECT * FROM episode WHERE seasonId = {$id} ORDER BY seasonId");
+$episode->execute();
+
+
+
+while (($ligne3 = $episode->fetch()) !== false) {
+    $id = $ligne3['id'];
+    $titreEpisode = $ligne3['name'];
+    $text = $ligne3['overview'];
+    $content = <<< HTML
+    <div><p>{$id}</p><p>{$titreEpisode}</p><p>{$text}</p></div>
+    HTML;
+    $page->appendContent($content);
+}
+
+
+
+
+
+
+
+$page->appendContent('</div>');
+$page->appendContent('<div>document.getElementById("date").innerHTML = document.lastModified;</div>');
+
+
+echo $page->toHTML();
