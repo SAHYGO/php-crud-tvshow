@@ -46,7 +46,7 @@ HTML;
     }
 
 
-    public function setEntityFromQueryString(): void
+    /*public function setEntityFromQueryString(): void
     {
         $id = null;
         if (isset($_POST['id']) && ctype_digit($_POST['id'])) {
@@ -57,6 +57,6 @@ HTML;
             throw new ParameterException("Le nom de l'artiste est requis.");
         }
 
-        $this->tvShow = (new \Entity\tvShow)->create($this->stripTagsAndTrim($_POST['name']), $id);
-    }
+        $this->artist = Artist::create($this->stripTagsAndTrim($_POST['name']), $id);
+    }*/
 }
