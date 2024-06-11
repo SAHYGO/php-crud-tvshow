@@ -14,7 +14,7 @@ $tvShowCollection = new tvShowCollection();
 $tvShows = $tvShowCollection->findAll();
 
 $page = new WebPage();
-$page->appendToHead('<link rel="stylesheet" type="text/css" href="css/css.css">'); // Inclure le CSS
+$page->appendToHead('<link rel="stylesheet" type="text/css" href="css/index.css">'); // Inclure le CSS
 $page->setTitle('Séries TV');
 
 // Ajouter un titre en haut de la page
