@@ -1,27 +1,36 @@
 <?php
+require '../vendor/autoload.php';
 
 use Entity\Collection\tvShowCollection;
 use Database\MyPdo;
 use Html\WebPage;
-
+use Entity\poster;
 
 // Configuration de la connexion à la base de données avec MyPdo
 MyPdo::setConfiguration('mysql:host=mysql;dbname=segh0010_tvshow;charset=utf8', 'segh0010', 'segh0010');
 
 // Récupération de la liste des séries TV
 $tvShowCollection = new tvShowCollection();
-$tvShows = $tvShowCollection::findAll();
+$tvShows = $tvShowCollection->findAll();
 
 $page = new WebPage();
+$page->appendToHead('<link rel="stylesheet" type="text/css" href="css/css.css">'); // Inclure le CSS
 $page->setTitle('Séries TV');
+
+// Ajouter un titre en haut de la page
+$page->appendContent("<header><h1>Séries TV</h1></header>");
 
 // Affichage des détails de chaque série TV
 foreach ($tvShows as $tvShow) {
+    $posterId = $tvShow->getPosterId();
+    $poster = (new poster())->findById($posterId);
+    $posterData = base64_encode($poster->getJpeg());
+    $posterUrl = $posterData ? "data:image/jpeg;base64,{$posterData}" : 'default_poster.png';
 
     $page->appendContent("<div class='series-item'>");
-    $page->appendContent("<img src='#' alt='Affiche'>");
-    $page->appendContent("<h2>{$tvShow->getname()}</h2>");
-    $page->appendContent("<p>{$tvShow->getoverview()}</p>");
+    $page->appendContent("<img src='{$posterUrl}' alt='Affiche'>");
+    $page->appendContent("<h2>{$tvShow->getName()}</h2>");
+    $page->appendContent("<p>{$tvShow->getOverview()}</p>");
     $page->appendContent("</div>");
 }
 

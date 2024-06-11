@@ -1,93 +1,41 @@
-@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap');
-
-html, body {
-    display: flex;
-    margin: auto;
-    flex-flow: column;
-    width: 80%;
-    font-family: "Josefin Sans", sans-serif;
-    font-weight: 400;
+body {
+    font-family: Arial, sans-serif;
+    background-color: green;
+    margin: 0;
+    padding: 0;
 }
 
 header {
+    background-color: #333;
+    color: white;
+    padding: 10px 0;
     text-align: center;
-    position: fixed;
-    top: 0;
-    left: 50%;
-    transform: translate(-50%);
+}
+
+h1 {
+    margin: 0;
+    padding: 0;
+    font-size: 2em;
+}
+
+.series-item {
     background-color: white;
-    width: 100%;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin: 20px;
+    overflow: hidden;
+    padding: 20px;
+    text-align: center;
+}
+
+.series-item img {
+    border-radius: 5px;
+    max-width: 100%;
 }
 
 footer {
-    position: fixed;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    background-color: white;
+    background-color: #333;
+    color: black;
+    padding: 10px 0;
     text-align: center;
-}
-
-p {
-    font-size: 14pt;
-}
-
-.list {
-    list-style-type: none;
-}
-
-li {
-    padding: 5px;
-}
-
-.list > li > a {
-    color: blue;
-    text-decoration: none;
-    font-size: 14pt;
-}
-
-.list > li > a:visited {
-    color: blueviolet;
-}
-.list > li > a:active {
-    color: violet;
-}
-
-.list > li > a:hover {
-    color: cornflowerblue;
-}
-
-.content {
-    margin-top: 100px;
-}
-
-.album {
-    display: flex;
-    flex-flow: row;
-    padding: 10px;
-}
-
-.album__cover {
-    border-radius: 20px;
-    margin-right: 30px;
-    margin-bottom: 10px;
-}
-
-.album__cover:hover {
-    transform: scale(1.14);
-}
-
-.album__info {
-    display: flex;
-    flex-flow: column;
-    justify-content: space-around;
-    font-size: 14pt;
-}
-
-.album__year, .album__name {
-    display: block;
-}
-
-.album__name {
-    font-size: 20pt;
 }
