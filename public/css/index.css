@@ -6,10 +6,16 @@ body {
 }
 
 header {
-    background-color:  #5c5757;
+    background-color: #5c5757;
     color: white;
     padding: 20px 0;
     text-align: center;
+}
+
+.content {
+    max-height: 700px;
+    overflow: scroll;
+    padding: 20px;
 }
 
 .series-list {
@@ -57,6 +63,19 @@ header {
     color: #666;
 }
 
+.topnav {
+    background-color: #333;
+    overflow: hidden;
+}
+
+.topnav a {
+    color: lightgrey;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 17px;
+}
+
 footer {
     background-color: #565353;
     color: white;
@@ -65,8 +84,4 @@ footer {
     position: fixed;
     width: 100%;
     bottom: 0;
-}
-
-a:nth-child(2n) .series-item {
-    flex-direction: row-reverse;
 }

@@ -48,3 +48,36 @@ span {
     text-decoration: none;
     font-size: 17px;
 }
+
+footer {
+    background-color: #565353;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+}
+
+.nom_serie, .nom_original, .text {
+    padding: 5px;
+    background-color: white;
+    border-radius: 5px;
+}
+
+.content div {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 10px;
+    background-color: ghostwhite;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgb(255, 196, 0);
+}
+
+img {
+    width: 80px;
+    height: 120px;
+    margin-right: 20px;
+    border-radius: 5px;
+}
