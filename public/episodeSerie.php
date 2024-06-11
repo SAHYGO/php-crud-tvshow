@@ -6,7 +6,9 @@ require_once 'WebPage.php';
 use Database\MyPdo;
 $page = New WebPage();
 
-$id = 5;
+$id = htmlspecialchars($_GET['Serie']);
+$id = intval($id);
+
 MyPDO::setConfiguration('mysql:host=mysql;dbname=bles0003_tvshow;charset=utf8', 'bles0003', 'bles0003');
 $requete = MyPDO::getInstance()->prepare("SELECT posterId, name, originalName, overview FROM tvshow WHERE id = {$id}");
 $requete->execute();
@@ -43,7 +45,7 @@ while (($ligne = $requete2->fetch()) !== false) {
     $png = $png->findById($ligne['posterId']);
     $png = base64_encode($png->jpeg);
     $content = <<< HTML
-    <div><p><img src="data:image/png;base64,{$png}"/> <span class="nom">{$name}</span><a href="/episodeSaison.php?id={$id}"></div>
+    <div><p><img src="data:image/png;base64,{$png}"/> <span class="nom">{$name}</span><a href="/saisonEpisode.php?saison={$id}">LIEN</a></div>
     HTML;
     $page->appendContent($content);
 }
