@@ -9,7 +9,6 @@ $page = new WebPage();
 $page->appendToHead('<link rel="stylesheet" type="text/css" href="css/saisonEpisode.css">');
 
 $id = intval(htmlspecialchars($_GET['saison']));
-$page->appendContent('<div class="topnav"><a href="index.php">Accueil</a><a href="manageSeries.php?action=create">Créer une série</a><a href="manageSeries.php?action=edit">Éditer une série</a><a href="manageSeries.php?action=delete">Supprimer une série</a></div>');
 
 MyPDO::setConfiguration('mysql:host=mysql;dbname=bles0003_tvshow;charset=utf8', 'bles0003', 'bles0003');
 $season = MyPDO::getInstance()->prepare("SELECT * FROM season WHERE id = {$id}");
@@ -27,6 +26,7 @@ $header = <<<HTML
 <header><h1> Séries TV : {$titreSerie}</h1> <h1>{$titreSaison}</h1></header>
 HTML;
 $page->appendContent($header);
+$page->appendContent('<div class="topnav"><a href="index.php">Accueil</a><a href="manageSeries.php?action=create">Créer une série</a><a href="manageSeries.php?action=edit">Éditer une série</a><a href="manageSeries.php?action=delete">Supprimer une série</a></div>');
 
 $posterId = $ligne['posterId'];
 $png = new \Entity\poster();
