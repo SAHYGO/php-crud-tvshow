@@ -34,7 +34,7 @@ $png = new \Entity\poster();
 $png = $png->findById($ligne['posterId']);
 $png = base64_encode($png->jpeg);
 $content = <<< HTML
-    <div class="content"> <div><p><img src="data:image/png;base64,{$png}"/> <span class="titreSerie"><a href="/episodeSerie.php?Serie={$idSerie}">{$titreSerie}</a></span> <span class="titreSaison">{$titreSaison}</span></div>
+    <div class="content"><div class="saison"><img src="data:image/png;base64,{$png}"/> <span class="box"><span class="titreSerie"><a href="/episodeSerie.php?Serie={$idSerie}">\n{$titreSerie}</a></span> <span class="titreSaison">{$titreSaison}</span></span></div>
     HTML;
 $page->appendContent($content);
 

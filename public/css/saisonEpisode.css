@@ -12,3 +12,21 @@ header{
     max-height: 700px;
     overflow: scroll;
 }
+
+span, .saison{
+    display: flex;
+    flex-direction: row;
+
+}
+
+.box{
+    display: flex;
+    flex-direction:column ;
+    flex-grow: 1;
+
+}
+
+span{
+    display: flex;
+     justify-content: end;
+ }
