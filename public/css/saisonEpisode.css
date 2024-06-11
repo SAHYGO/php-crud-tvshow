@@ -1,40 +1,46 @@
-div, header{
-    border: 1px solid black;
-    padding:10px;
-    margin:10px;
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0;
 }
 
-header{
+header {
+    background-color: #5c5757;
+    color: white;
+    padding: 20px 0;
     text-align: center;
 }
 
-.content{
+.content {
     max-height: 700px;
     overflow: scroll;
+    padding: 20px;
 }
 
-span, .saison{
+span,
+.saison {
     display: flex;
     flex-direction: row;
-
 }
 
-.box{
+.box {
     display: flex;
-    flex-direction:column ;
+    flex-direction: column;
     flex-grow: 1;
+    gap: 10px;
 }
 
-span{
+span {
     display: flex;
-     justify-content: end;
- }
-
+    justify-content: end;
+}
 
 .topnav {
     background-color: #333;
     overflow: hidden;
 }
+
 .topnav a {
     color: lightgrey;
     text-align: center;
@@ -42,4 +48,3 @@ span{
     text-decoration: none;
     font-size: 17px;
 }
-
