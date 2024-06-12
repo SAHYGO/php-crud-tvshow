@@ -5,10 +5,20 @@
     font-family: Arial, sans-serif;
 }
 
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
 .topnav {
     background-color: #141414;
     overflow: hidden;
     padding: 10px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
 }
 
 .topnav a {
@@ -23,6 +33,10 @@
 .topnav a:hover {
     background-color: #333333;
     color: white;
+}
+
+header {
+    padding-top: 60px;
 }
 
 header h1 {
@@ -52,6 +66,7 @@ form select, form button {
     flex-direction: column;
     align-items: stretch;
     padding: 20px;
+    margin-top: 20px;
 }
 
 .series-item {
@@ -92,10 +107,13 @@ form select, form button {
 }
 
 footer {
-    text-align: center;
-    padding: 20px;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
     background-color: #141414;
     color: #ffffff;
+    text-align: center;
+    padding: 10px;
     border-top: 1px solid #333333;
 }
 
@@ -105,4 +123,9 @@ footer {
     height: 150px;
     margin-right: 20px;
     flex-direction: row-reverse;
+}
+
+.content {
+    flex: 1;
+    padding-bottom: 60px;
 }
