@@ -54,8 +54,7 @@ while (($ligne3 = $episode->fetch()) !== false) {
     $text = $ligne3['overview'];
     $episodeContent = <<<HTML
     <div>
-        <p>{$id}</p>
-        <p>{$titreEpisode}</p>
+        <p>{$titreEpisode} : </p>
         <p>{$text}</p>
     </div>
 HTML;
