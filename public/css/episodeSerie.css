@@ -1,83 +1,145 @@
-body {
-    font-family: Arial, sans-serif;
+* {
     margin: 0;
     padding: 0;
-    background-color: #f0f0f0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
-header {
-    background-color: #5c5757;
-    color: white;
-    padding: 20px 0;
+.topnav {
+    background-color: #141414;
+    overflow: hidden;
+    padding: 10px 0;
     text-align: center;
 }
 
-.content {
-    max-height: 700px;
-    overflow: scroll;
-    padding: 20px;
+.topnav a {
+    display: inline-block;
+    color: #ffffff;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
 }
 
-p {
+.topnav a:hover {
+    background-color: #333333;
+    color: white;
+}
+
+header h1 {
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+    background-color: #141414;
+    border-bottom: 1px solid #333333;
+}
+
+.content {
     display: flex;
-    flex-direction: row;
-    margin: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+    width: 100%;
+}
+
+.content div {
+    display: flex;
+    background-color: #222222;
+    color: white;
+    margin: 10px 0;
+    padding: 20px;
+    width: 80%;
+    max-width: 1200px;
+    border: 1px solid #333333;
+}
+
+.content img {
+    width: 150px;
+    height: auto;
+    margin-right: 20px;
 }
 
 .box {
     display: flex;
     flex-direction: column;
-    flex-grow: 1;
-    gap: 10px;
+    justify-content: center;
+    flex: 1;
 }
 
-span {
-    display: flex;
-    justify-content: end;
+.nom_serie, .nom_original {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
 }
 
-.topnav {
-    background-color: #333;
-    overflow: hidden;
-}
-
-.topnav a {
-    color: lightgrey;
-    text-align: center;
-    padding: 14px 16px;
-    text-decoration: none;
-    font-size: 17px;
+.nom {
+    font-size: 16px;
+    color: #999;
 }
 
 footer {
-    background-color: #565353;
-    color: white;
     text-align: center;
-    padding: 10px 0;
-    position: fixed;
+    padding: 20px;
+    background-color: #141414;
+    color: #ffffff;
+    border-top: 1px solid #333333;
     width: 100%;
-    bottom: 0;
 }
 
-.nom_serie, .nom_original, .text {
-    padding: 5px;
-    background-color: white;
-    border-radius: 5px;
-}
-
-.content div {
+a div {
     display: flex;
-    align-items: center;
-    margin-bottom: 10px;
+    background-color: #333333;
+    color: white;
+    margin: 10px 0;
     padding: 10px;
-    background-color: ghostwhite;
-    border-radius: 5px;
-    box-shadow: 0 2px 4px rgb(145, 199, 225);
+    width: 80%;
+    max-width: 1200px;
+    border: 1px solid #444444;
 }
 
-img {
-    width: 80px;
-    height: 120px;
-    margin-right: 20px;
-    border-radius: 5px;
+.series-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    width: 100%;
+}
+
+.series-item {
+    display: flex;
+    background-color: #222222;
+    color: white;
+    margin: 10px 0;
+    padding: 20px;
+    width: 80%;
+    max-width: 1200px;
+    border: 1px solid #333333;
+}
+
+.series-item a {
+    text-decoration: none;
+    color: white;
+    display: flex;
+    width: 100%;
+    align-items: center;
+}
+
+.series-item:nth-child(odd) {
+    flex-direction: row;
+}
+
+.series-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.series-poster, .series-poster-right {
+    width: 150px;
+    height: auto;
+    margin: 0 20px;
+}
+
+.series-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
 }
