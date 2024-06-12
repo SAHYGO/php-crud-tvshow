@@ -1,6 +1,6 @@
 <?php
 
-namespace Html;
+namespace Html\Form;
 use Entity\tvShow;
 use Html\StringEscaper;
 
@@ -46,7 +46,7 @@ HTML;
     }
 
 
-    /*public function setEntityFromQueryString(): void
+    public function setEntityFromQueryString(): void
     {
         $id = null;
         if (isset($_POST['id']) && ctype_digit($_POST['id'])) {
@@ -58,5 +58,5 @@ HTML;
         }
 
         $this->artist = Artist::create($this->stripTagsAndTrim($_POST['name']), $id);
-    }*/
+    }
 }
