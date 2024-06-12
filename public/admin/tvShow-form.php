@@ -20,10 +20,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $homepage = $_POST['homepage'];
     $description = $_POST['description'];
 
+    $lastId = MyPDO::getInstance()->prepare("SELECT max(posterId) FROM tvShow");
+    $lastId->execute();
+    $ligne = $lastId->fetch();
+    $posterId = $ligne['posterId'];
+
     $tvShow = new tvShow();
     $tvShow->setName($name);
     $tvShow->setHomepage($homepage);
     $tvShow->setOverview($description);
+    $tvShow->setPosterId($posterId);
     $tvShow->save();
 
     header('Location: ../index.php');
