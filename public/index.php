@@ -17,7 +17,7 @@ $page->setTitle('Séries TV');
 
 $page->appendContent('<div class="topnav"><a href="index.php">Accueil</a><a href="admin/tvShow-form.php?action=create">Créer une série</a><a href="admin/tvShow-form.php?action=edit">Éditer une série</a><a href="admin/tvShow-delete.php?action=delete">Supprimer une série</a></div>');
 
-
+$page->appendContent('<div class="content">');
 $page->appendContent("<header><h1>Séries TV</h1></header>");
 
 $genres = GenreCollection::findAll();
@@ -81,8 +81,8 @@ foreach ($tvShows as $tvShow) {
 }
 
 $page->appendContent("</div>");
+$page->appendContent("</div>"); // Closing content div
 $page->appendContent("<footer>Dernière modification : <span id='date'></span></footer>");
 $page->appendContent("<script>document.getElementById('date').innerText = new Date(document.lastModified).toLocaleString('fr-FR');</script>");
 
 echo $page->toHTML();
-
