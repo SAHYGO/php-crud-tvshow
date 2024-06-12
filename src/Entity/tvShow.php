@@ -107,4 +107,24 @@ class tvShow
         $this->id = $id;
         return $this;
     }
+    public function save() {
+        $pdo = MyPdo::getInstance();
+        if ($this->id === null) {
+            $stmt = $pdo->prepare('INSERT INTO tvshow (name, homepage, overview) VALUES (:name, :homepage, :overview)');
+            $stmt->execute([
+                'name' => $this->name,
+                'homepage' => $this->homepage,
+                'overview' => $this->overview,
+            ]);
+            $this->id = $pdo->lastInsertId();
+        } else {
+            $stmt = $pdo->prepare('UPDATE tvshow SET name = :name, homepage = :homepage, overview = :overview WHERE id = :id');
+            $stmt->execute([
+                'name' => $this->name,
+                'homepage' => $this->homepage,
+                'overview' => $this->overview,
+                'id' => $this->id,
+            ]);
+        }
+    }
 }
