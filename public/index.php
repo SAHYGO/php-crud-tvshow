@@ -5,22 +5,49 @@ use Entity\Collection\tvShowCollection;
 use Database\MyPdo;
 use Html\WebPage;
 use Entity\poster;
+use Entity\Genre;
+use Entity\Collection\GenreCollection;
+use Entity\Tvshow_genre;
 
 MyPdo::setConfiguration('mysql:host=mysql;dbname=segh0010_tvshow;charset=utf8', 'segh0010', 'segh0010');
-
-$tvShowCollection = new tvShowCollection();
-$tvShows = $tvShowCollection->findAll();
 
 $page = new WebPage();
 $page->appendToHead('<link rel="stylesheet" type="text/css" href="css/index.css">');
 $page->setTitle('Séries TV');
 
-// Menu de navigation
 $page->appendContent('<div class="topnav"><a href="index.php">Accueil</a><a href="admin/tvShow-form.php?action=create">Créer une série</a><a href="admin/tvShow-form.php?action=edit">Éditer une série</a><a href="admin/tvShow-delete.php?action=delete">Supprimer une série</a></div>');
 
 $page->appendContent("<header><h1>Séries TV</h1></header>");
 
+$genres = GenreCollection::findAll();
+
+$page->appendContent("
+<form method='GET' action='index.php'>
+    <label for='genre'>Choisir un genre :</label>
+    <select name='genre' id='genre'>
+");
+
+foreach ($genres as $genre) {
+    $page->appendContent("<option value='{$genre->getId()}'>{$genre->getName()}</option>");
+}
+
+$page->appendContent("
+    </select>
+    <button type='submit'>Rechercher</button>
+</form>
+");
+
 $page->appendContent("<div class='series-list'>");
+
+if (isset($_GET['genre'])) {
+    $tvShowCollection = new Tvshow_genre();
+    $genreId = (int) $_GET['genre'];
+    $tvShows = $tvShowCollection->findByGenre($genreId);
+} else {
+    $tvShowCollection = new tvShowCollection();
+    $tvShows = $tvShowCollection->findAll();
+}
+
 foreach ($tvShows as $tvShow) {
     $posterId = $tvShow->getPosterId();
     $poster = (new poster())->findById($posterId);

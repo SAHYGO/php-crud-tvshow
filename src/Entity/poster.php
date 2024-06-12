@@ -42,7 +42,7 @@ class poster
     {
         $this->jpeg = $jpeg;
     }
-    public function findById(int $id): poster
+    public static function findById(int $id): poster
     {
         MyPDO::setConfiguration('mysql:host=mysql;dbname=bles0003_tvshow;charset=utf8', 'bles0003', 'bles0003');
         $requete = MyPDO::getInstance()->prepare("SELECT * FROM poster WHERE id = {$id}");
