@@ -79,6 +79,11 @@ class tvShow
         $this->overview = $overview;
     }
 
+    public function setPosterId(string $posterId): void
+    {
+        $this->posterId = $posterId;
+    }
+
     /**
      * @return int
      */
