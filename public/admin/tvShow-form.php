@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $homepage = $_POST['homepage'];
     $description = $_POST['description'];
 
-    $tvShow = new TvShow();
+    $tvShow = new tvShow();
     $tvShow->setName($name);
     $tvShow->setHomepage($homepage);
     $tvShow->setOverview($description);

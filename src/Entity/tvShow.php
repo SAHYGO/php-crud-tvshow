@@ -8,7 +8,7 @@ use PDO;
 
 class tvShow
 {
-    public ?int $id;
+    public ?int $id = null;
     public string $name;
     public string $originalName;
     public string $homepage;
@@ -48,11 +48,19 @@ class tvShow
     }
 
     /**
-     * @return int
+     * @return string
      */
-    public function getPosterId(): int
+    public function getHomepage(): string
     {
-        return $this->posterId;
+        return $this->homepage;
+    }
+
+    /**
+     * @param string $homepage
+     */
+    public function setHomepage(string $homepage): void
+    {
+        $this->homepage = $homepage;
     }
 
     /**
@@ -61,6 +69,22 @@ class tvShow
     public function getOverview(): string
     {
         return $this->overview;
+    }
+
+    /**
+     * @param string $overview
+     */
+    public function setOverview(string $overview): void
+    {
+        $this->overview = $overview;
+    }
+
+    /**
+     * @return int
+     */
+    public function getPosterId(): int
+    {
+        return $this->posterId;
     }
 
     public function create(string $name, ?int $id = null): tvShow
@@ -75,39 +99,29 @@ class tvShow
     {
         MyPDO::setConfiguration('mysql:host=mysql;dbname=bles0003_tvshow;charset=utf8', 'bles0003', 'bles0003');
 
-        if ($this->id == NULL) {
+        if ($this->id == null) {
             $this->insert();
         } else {
-            $requete = MyPDO::getInstance()->prepare("UPDATE tvShow SET name = {$this->name} WHERE id = {$this->id}");
-            $requete->execute();
+            $requete = MyPDO::getInstance()->prepare("UPDATE tvShow SET name = :name WHERE id = :id");
+            $requete->execute([
+                'name' => $this->name,
+                'id' => $this->id
+            ]);
         }
         return $this;
     }
 
-
-    public function delete(): tvShow
+    public function insert(): tvShow
     {
-        MyPDO::setConfiguration('mysql:host=mysql;dbname=bles0003_tvshow;charset=utf8', 'bles0003', 'bles0003');
-        $requete = MyPDO::getInstance()->prepare("DELETE * FROM tvshow WHERE id = {$this->id}");
-        $requete->execute();
-        $this->id = null;
+        $pdo = MyPdo::getInstance();
+        $requete = $pdo->prepare("INSERT INTO tvshow (name) VALUES (:name)");
+        $requete->execute(['name' => $this->name]);
+        $this->id = (int)$pdo->lastInsertId();
         return $this;
     }
 
-    public function insert():tvShow
+    public function save(): void
     {
-        /*MyPDO::setConfiguration('mysql:host=mysql;dbname=bles0003_tvshow;charset=utf8', 'bles0003', 'bles0003');
-        $requete = MyPDO::getInstance()->prepare("INSERT INTO tvshow VALUES ({$this->id}, {$this->name})");
-        $requete->execute();*/
-        $pdo = new PDO('mysql:host=mysql;dbname=bles0003_tvshow;charset=utf8', 'bles0003', 'bles0003');
-        $requete = $pdo->prepare("INSERT INTO tvshow VALUES ({$this->id}, {$this->name})");
-        $requete->execute();
-        $id = $pdo->lastInsertId();
-        $id = intval($id);
-        $this->id = $id;
-        return $this;
-    }
-    public function save() {
         $pdo = MyPdo::getInstance();
         if ($this->id === null) {
             $stmt = $pdo->prepare('INSERT INTO tvshow (name, homepage, overview) VALUES (:name, :homepage, :overview)');
@@ -116,7 +130,7 @@ class tvShow
                 'homepage' => $this->homepage,
                 'overview' => $this->overview,
             ]);
-            $this->id = $pdo->lastInsertId();
+            $this->id = (int)$pdo->lastInsertId();
         } else {
             $stmt = $pdo->prepare('UPDATE tvshow SET name = :name, homepage = :homepage, overview = :overview WHERE id = :id');
             $stmt->execute([
@@ -126,5 +140,19 @@ class tvShow
                 'id' => $this->id,
             ]);
         }
+    }
+
+    public function delete(): void
+    {
+        $pdo = MyPdo::getInstance();
+        $stmt = $pdo->prepare('DELETE FROM tvshow WHERE id = :id');
+        $stmt->execute(['id' => $this->id]);
+    }
+
+    public static function findAll(): false|array
+    {
+        $pdo = MyPdo::getInstance();
+        $stmt = $pdo->query('SELECT * FROM tvshow');
+        return $stmt->fetchAll(PDO::FETCH_CLASS, self::class);
     }
 }
