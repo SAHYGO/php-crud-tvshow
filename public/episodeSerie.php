@@ -23,7 +23,7 @@ $png = $png->findById($ligne['posterId']);
 $png = base64_encode($png->jpeg);
 $page->setTitle($name);
 $page->appendContent('<header><h1> Séries TV :' . $name . '</h1></header>');
-$page->appendContent('<div class="topnav"><a href="index.php">Accueil</a><a href="manageSeries.php?action=create">Créer une série</a><a href="manageSeries.php?action=edit">Éditer une série</a><a href="manageSeries.php?action=delete">Supprimer une série</a></div>');
+$page->appendContent('<div class="topnav"><a href="index.php">Accueil</a><a href="admin/tvShow-form.php?action=create">Créer une série</a><a href="admin/tvShow-form.php?action=edit">Éditer une série</a><a href="admin/tvShow-delete.php?action=delete">Supprimer une série</a></div>');
 
 $header = <<< HTML
 <div class="content"><div><p><img src="data:image/png;base64,{$png}"/> <span class="box"><span class="nom_serie">{$name}</span> <span class="nom_original">{$originalName}</span> <span class="text">{$text}</span></span></div>
