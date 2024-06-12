@@ -9,7 +9,7 @@ use Entity\Genre;
 use Entity\Collection\GenreCollection;
 use Entity\Tvshow_genre;
 
-MyPdo::setConfiguration('mysql:host=mysql;dbname=segh0010_tvshow;charset=utf8', 'segh0010', 'segh0010');
+MyPDO::setConfiguration('mysql:host=mysql;dbname=bles0003_tvshow;charset=utf8', 'bles0003', 'bles0003');
 
 $page = new WebPage();
 $page->appendToHead('<link rel="stylesheet" type="text/css" href="css/index.css">');
